@@ -5,35 +5,47 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     
-    [SerializeField] private float hunger;
-    [SerializeField] private float dopamine;
-    
-    [SerializeField] private TextMeshProUGUI hungerText;
-    [SerializeField] private TextMeshProUGUI dopamineText;
-    
-    [SerializeField] private float hungerRate;
-    [SerializeField] private float dopamineRate;
-
+    private EatingScript _hunger;
+    private DopamineScript _dopamine;
     private SleepScript _sleepness;
+    
     
     [SerializeField] private Sprite playerDeadSprite;
 
     private SpriteRenderer _sr;
     
     private bool _isAlive = true;
+    
+    void Start()
+    {
+        _sr = GetComponent<SpriteRenderer>();
+        _sleepness = GetComponent<SleepScript>();
+        _hunger = GetComponent<EatingScript>();
+        _dopamine = GetComponent<DopamineScript>();
+    }
 
     public void Feed()
     {
-        hunger = 100f;
+        if (_isAlive)
+        { 
+            _hunger.GoEat();   
+        }
     }
 
     public void Play()
     {
-        dopamine = 100f;
+        if (_isAlive)
+        {
+            _dopamine.GoPlay();   
+        }
     }
+    
     public void Sleep()
     {
-        _sleepness.GoToSleep();
+        if (_isAlive)
+        {
+            _sleepness.GoToSleep();
+        }
     }
 
     private void Die()
@@ -43,23 +55,11 @@ public class Player : MonoBehaviour
         GameManager.GameOver();
     }
 
-    private void Start()
-    {
-        _sr = GetComponent<SpriteRenderer>();
-        _sleepness = GetComponent<SleepScript>();
-    }
-
     void Update()
     {
         if (_isAlive)
         {
-            hunger -= Time.deltaTime * hungerRate;
-            hungerText.text = hunger.ToString("00");
-        
-            dopamine -= Time.deltaTime * dopamineRate;
-            dopamineText.text = dopamine.ToString("00");
-            
-            if (hunger <= 0f || dopamine <= 0f || _sleepness.value <= 0f)
+            if (_hunger.hungryValue <= 0 || _dopamine.dopamineValue <= 0f || _sleepness.sleepyValue <= 0f)
             {
                 Die();
             }

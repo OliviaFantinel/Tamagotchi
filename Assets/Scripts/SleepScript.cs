@@ -1,7 +1,5 @@
-using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem.HID;
 using UnityEngine.UI;
 
 public class SleepScript : MonoBehaviour
@@ -9,9 +7,9 @@ public class SleepScript : MonoBehaviour
 
     private bool _isSleeping = false;
 
-    public float value;
+    public float sleepyValue;
     [SerializeField] private float rate;
-    [SerializeField] private TextMeshProUGUI text;
+    [SerializeField] private TextMeshProUGUI sleepyText;
     [SerializeField] private float sleepingRate;
 
     [SerializeField] private GameObject[] buttons;
@@ -22,10 +20,12 @@ public class SleepScript : MonoBehaviour
     {
         _isSleeping = true;
         background.SetActive(true);
-
+        
+        //TODO Apparently, this is not an efficient way to do this. I should store button.GetComponent into another table.
         foreach (var button in buttons)
         {
             button.GetComponent<Button>().interactable = false;
+            //TODO Sounds aren't disabled...
         }
     }
 
@@ -43,17 +43,17 @@ public class SleepScript : MonoBehaviour
     {
         if (_isSleeping)
         {
-            value += Time.deltaTime * sleepingRate;
-            if (value >= 100f)
+            sleepyValue += Time.deltaTime * sleepingRate;
+            if (sleepyValue >= 100f)
             {
                 WakeUp();
             }
         }
         else 
         {
-            value -= Time.deltaTime * rate;
+            sleepyValue -= Time.deltaTime * rate;
         }
-        text.text = value.ToString("00");
+        sleepyText.text = sleepyValue.ToString("00");
         
     }
 }
