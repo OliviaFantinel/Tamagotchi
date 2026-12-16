@@ -49,7 +49,7 @@ public class Player : MonoBehaviour
             if (hunger <= 0f || dopamine <= 0f || sleep <= 0f)
             {
                 _isAlive = false;
-                Debug.Log("dead :(");
+                GameManager.GameOver();
             }
         }
 
