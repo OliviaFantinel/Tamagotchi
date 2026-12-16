@@ -5,18 +5,16 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     
-    [SerializeField] private float hunger = 100f;
-    [SerializeField] private float dopamine = 100f;
-    [SerializeField] private float sleep = 100f;
+    [SerializeField] private float hunger;
+    [SerializeField] private float dopamine;
     
     [SerializeField] private TextMeshProUGUI hungerText;
     [SerializeField] private TextMeshProUGUI dopamineText;
-    [SerializeField] private TextMeshProUGUI sleepText;
     
-    
-    [SerializeField] private float hungerRate = 3f;
-    [SerializeField] private float dopamineRate = 2f;
-    [SerializeField] private float sleepRate = 1f;
+    [SerializeField] private float hungerRate;
+    [SerializeField] private float dopamineRate;
+
+    private SleepScript _sleepness;
     
     [SerializeField] private Sprite playerDeadSprite;
 
@@ -33,10 +31,9 @@ public class Player : MonoBehaviour
     {
         dopamine = 100f;
     }
-
     public void Sleep()
     {
-        sleep = 100f;
+        _sleepness.GoToSleep();
     }
 
     private void Die()
@@ -49,6 +46,7 @@ public class Player : MonoBehaviour
     private void Start()
     {
         _sr = GetComponent<SpriteRenderer>();
+        _sleepness = GetComponent<SleepScript>();
     }
 
     void Update()
@@ -60,10 +58,8 @@ public class Player : MonoBehaviour
         
             dopamine -= Time.deltaTime * dopamineRate;
             dopamineText.text = dopamine.ToString("00");
-        
-            sleep -= Time.deltaTime * sleepRate;
-            sleepText.text = sleep.ToString("00");
-            if (hunger <= 0f || dopamine <= 0f || sleep <= 0f)
+            
+            if (hunger <= 0f || dopamine <= 0f || _sleepness.value <= 0f)
             {
                 Die();
             }
