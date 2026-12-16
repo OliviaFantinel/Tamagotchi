@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -16,7 +17,11 @@ public class Player : MonoBehaviour
     [SerializeField] private float hungerRate = 3f;
     [SerializeField] private float dopamineRate = 2f;
     [SerializeField] private float sleepRate = 1f;
+    
+    [SerializeField] private Sprite playerDeadSprite;
 
+    private SpriteRenderer _sr;
+    
     private bool _isAlive = true;
 
     public void Feed()
@@ -33,7 +38,19 @@ public class Player : MonoBehaviour
     {
         sleep = 100f;
     }
-    
+
+    private void Die()
+    {
+        _isAlive = false;
+        _sr.sprite = playerDeadSprite;
+        GameManager.GameOver();
+    }
+
+    private void Start()
+    {
+        _sr = GetComponent<SpriteRenderer>();
+    }
+
     void Update()
     {
         if (_isAlive)
@@ -48,8 +65,7 @@ public class Player : MonoBehaviour
             sleepText.text = sleep.ToString("00");
             if (hunger <= 0f || dopamine <= 0f || sleep <= 0f)
             {
-                _isAlive = false;
-                GameManager.GameOver();
+                Die();
             }
         }
 
