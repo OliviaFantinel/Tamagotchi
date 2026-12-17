@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class DopamineScript : MonoBehaviour
 {
-
+    
     public float dopamineValue;
     [SerializeField] private float dopamineMax;
     [SerializeField] private float boredRate;

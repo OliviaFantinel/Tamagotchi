@@ -9,7 +9,6 @@ public class Player : MonoBehaviour
     private DopamineScript _dopamine;
     private SleepScript _sleepness;
     
-    
     [SerializeField] private Sprite playerDeadSprite;
 
     private SpriteRenderer _sr;

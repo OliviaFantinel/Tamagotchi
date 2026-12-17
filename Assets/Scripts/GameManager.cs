@@ -11,6 +11,7 @@ public class GameManager
 
     public static void GameStart()
     {
+        //TODO Sounds from the Retry button doesn't play fully. This scene should be loaded async.
         SceneManager.LoadScene("Main");
     }
 

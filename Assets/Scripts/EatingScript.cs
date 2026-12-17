@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class EatingScript : MonoBehaviour
 {
+    
     public float hungryValue;
     [SerializeField] private TextMeshProUGUI hungerText;
     [SerializeField] private float hungerRate;
